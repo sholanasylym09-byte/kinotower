@@ -26,9 +26,8 @@
                 </div>
             @endif
 
-            <form action="#" method="post">
-                @csrf
-
+            <form action="{{ route('admin.login.post') }}" method="post">   
+            @csrf
                 <div class="input-group mb-3">
                     <input type="email" name="email" class="form-control" placeholder="Email"
                            value="{{ old('email') }}" required autofocus>

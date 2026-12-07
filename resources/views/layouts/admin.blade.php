@@ -21,11 +21,14 @@
             </li>
         </ul>
         <ul class="navbar-nav ml-auto">
-            <li class="nav-item">
-                <a class="nav-link" href="#">
-                    <i class="fas fa-sign-out-alt"></i> Выйти
-                </a>
-            </li>
+<li class="nav-item">
+    <form action="{{ route('admin.logout') }}" method="post" class="d-inline">
+        @csrf
+        <button type="submit" class="btn btn-link nav-link">
+            <i class="fas fa-sign-out-alt"></i> Выйти
+        </button>
+    </form>
+</li>
         </ul>
     </nav>
 
