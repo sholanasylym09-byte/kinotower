@@ -12,9 +12,14 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('reviews', function (Blueprint $table) {
-            $table->id();
-            $table->timestamps();
-        });
+    $table->id();
+    $table->foreignId('film_id')->constrained('films');
+    $table->foreignId('user_id')->constrained('users');
+    $table->text('message');
+    $table->timestamps();
+    $table->tinyInteger('is_approved')->default(0);
+    $table->softDeletes();
+});
     }
 
     /**

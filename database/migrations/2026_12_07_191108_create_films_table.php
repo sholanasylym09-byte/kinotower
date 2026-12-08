@@ -12,17 +12,17 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('films', function (Blueprint $table) {
-            $table->id();
-            $table->string('name', 150);
-            $table->foreignId('country_id')->constrained('countries');
-            $table->unsignedSmallInteger('duration');
-            $table->year('year_of_issue');
-            $table->unsignedTinyInteger('age');    
-            $table->string('link_img', 255)->nullable();
-            $table->string('link_kinopoisk', 255)->nullable();
-            $table->string('link_video', 255);
-            $table->timestamps();
-            $table->softDeletes();
+    $table->id();
+    $table->string('name', 150);
+    $table->foreignId('country_id')->constrained('countries');
+    $table->unsignedSmallInteger('duration');
+    $table->year('year_of_issue');
+    $table->unsignedTinyInteger('age');
+    $table->string('link_img', 255)->nullable();
+    $table->string('link_kinopoisk', 255)->nullable();
+    $table->string('link_video', 255);
+    $table->timestamps();
+    $table->softDeletes();
 });
     }
 
