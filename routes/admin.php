@@ -11,4 +11,8 @@ Route::middleware('guest:admin')->group(function () {
 Route::middleware('auth:admin')->group(function () {
     Route::get('/', fn () => view('admin.dashboard'))->name('admin.dashboard');
     Route::post('/logout', [AuthController::class, 'logout'])->name('admin.logout');
+
+    Route::name('admin.')->group(function () {
+        Route::resource('countries', CountryController::class)->except(['show']);
+    });
 });

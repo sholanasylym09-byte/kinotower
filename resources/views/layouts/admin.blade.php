@@ -61,7 +61,7 @@
                         </a>
                     </li>
                     <li class="nav-item">
-                        <a href="#" class="nav-link">
+                        <a href="{{ route('admin.countries.index') }}" class="nav-link">
                             <i class="nav-icon fas fa-globe"></i>
                             <p>Страны</p>
                         </a>
@@ -93,6 +93,12 @@
 
         <section class="content">
             <div class="container-fluid">
+                @if (session('success'))
+                <div class="alert alert-success">{{ session('success') }}</div>
+                @endif
+                @if (session('error'))
+                <div class="alert alert-danger">{{ session('error') }}</div>
+                @endif
                 @yield('content')
             </div>
         </section>
