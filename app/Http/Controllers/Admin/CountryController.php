@@ -51,8 +51,8 @@ class CountryController extends Controller
 
     public function destroy(Country $country): RedirectResponse
     {
-        if ($country->films()->exists()) {
-            return back()->with('error', 'Нельзя удалить страну, у которой есть фильмы');
+        if ($country->films()->withTrashed()->exists()) {
+            return back()->with('error', 'Нельзя удалить страну, к которой привязаны фильмы');
         }
 
         $country->delete();
